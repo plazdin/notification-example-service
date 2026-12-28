@@ -1,0 +1,61 @@
+image: atlassian/default-image:4
+options:
+  docker: true
+  size: 2x
+
+clone:
+  depth: full
+
+definitions:
+  services:
+    docker:
+      memory: 4096
+  caches:
+    deps:
+      path: /usr/local
+    apt-packages:
+      path: /var/cache/apt/archives
+
+  steps:
+    - step: &run-lint
+        name: "Run Lint"
+        image: docker:26
+        caches:
+          - deps
+          - apt-packages
+        script:
+          - export DOCKER_BUILDKIT=0
+          - docker compose run lint
+    - step: &run-tests
+        name: "Run Tests"
+        image: docker:26
+        script:
+          - export DOCKER_BUILDKIT=0
+          - docker compose run --name tests_container tests
+        artifacts:
+          - test-reports/**
+
+pipelines:
+  pull-requests:
+    "**":
+      - step: *run-lint
+      - step: *run-tests
+  branches:
+    DEV:
+      - step: *run-lint
+      - step: *run-tests
+      - step:
+          name: "Deploy to DEV"
+          deployment: DEV
+          script:
+            - pipe: atlassian/ssh-run:0.8.0
+              variables:
+                SSH_USER: $REMOTE_USER
+                SERVER: $REMOTE_HOST
+                COMMAND: |
+                  cd $REMOTE_APP_DIR &&
+                  git pull origin DEV &&
+                  docker compose -f docker-compose-dev.yml run migrations
+    "{STG,PRD}":
+      - step: *run-lint
+      - step: *run-tests
