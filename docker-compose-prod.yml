@@ -1,0 +1,23 @@
+services:
+    notifications: &appbase
+        container_name: notificaciones_backend
+        build:
+            context: .
+            network: host
+            args:
+                INSTALL_LINT: "false"
+                INSTALL_TESTS: "false"
+        restart: always
+        command: uv run uvicorn --app-dir /workdir/app main:app --reload --host 0.0.0.0 --port 8010
+        volumes:
+            - .:/workdir
+            - /usr/share/zoneinfo/America/Buenos_Aires:/etc/localtime:ro
+        network_mode: host
+        environment:
+            DEBUG: "False"
+
+    # Environment migrations
+    migrations:
+        <<: *appbase
+        container_name: notificationes-production-migrations
+        command: uv run alembic upgrade head

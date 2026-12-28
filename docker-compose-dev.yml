@@ -1,0 +1,37 @@
+services:
+
+# Dev environment setup
+  dev: &appbase
+    container_name: notifications_dev
+    build:
+      context: .
+      network: host
+      args:
+        INSTALL_LINT: "false"
+        INSTALL_TESTS: "false"
+    restart: always
+    command: uv run uvicorn --app-dir /workdir/app main:app --reload --host 0.0.0.0 --port 8007
+    ports:
+      - "8007:8007"
+    volumes:
+      - .:/workdir
+      - /usr/share/zoneinfo/America/Buenos_Aires:/etc/localtime:ro
+    networks:
+      - example_services_network
+    environment:
+      DEBUG: "True"
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+     
+
+  # DEV environment migrations
+  migrations:
+    <<: *appbase
+    container_name: notifications_migrations
+    command: uv run alembic upgrade head
+
+
+networks:
+  example_services_network:
+    external: true
