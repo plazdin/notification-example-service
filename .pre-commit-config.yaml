@@ -1,0 +1,29 @@
+files: ^app/|^alembic/versions/|^tests/
+default_language_version:
+  python: python3.14
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: Ruff linter
+        entry: .venv/bin/ruff check --fix
+        language: system
+        types: [python]
+
+      - id: ruff-format
+        name: Ruff formatter
+        entry: .venv/bin/ruff format
+        language: system
+        types: [python]
+
+      - id: isort
+        name: isort
+        entry: .venv/bin/isort
+        language: system
+        types: [python]
+
+      - id: ty
+        name: ty
+        entry: .venv/bin/ty check
+        language: system
+        types: [python]

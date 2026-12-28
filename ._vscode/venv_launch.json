@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: FastAPI",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "uvicorn",
+            "args": [
+                "--app-dir",
+                "./app",
+                "main:app",
+                "--reload",
+                "--port",
+                "8001",
+                "--host",
+                "0.0.0.0"
+            ],
+            "justMyCode": true
+        }
+    ]
+}

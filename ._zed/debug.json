@@ -1,0 +1,23 @@
+// Project-local debug tasks
+//
+// For more documentation on how to configure debug tasks,
+// see: https://zed.dev/docs/debugger
+[
+  {
+    "label": "Python: FastAPI",
+    "adapter": "Debugpy",
+    "request": "launch",
+    "module": "uvicorn",
+    "args": [
+      "--app-dir",
+      "./app",
+      "main:app",
+      "--reload",
+      "--port",
+      "8000",
+      "--host",
+      "0.0.0.0"
+    ],
+    "justMyCode": true
+  }
+]

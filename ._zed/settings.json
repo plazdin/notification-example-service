@@ -1,0 +1,22 @@
+{
+  "languages": {
+    "Python": {
+      "hard_tabs": false,
+      "language_servers": [
+        // Disable basedpyright and enable ty, and otherwise
+        // use the default configuration.
+        "ty",
+        "!basedpyright",
+        "!pyright",
+        "!pylsp",
+        "!json-language-server",
+        "..."
+      ]
+    }
+  },
+  "indent_guides": {
+    "enabled": false
+  },
+  "show_wrap_guides": true,
+  "show_completions_on_input": true
+}
